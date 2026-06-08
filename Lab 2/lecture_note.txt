@@ -1,0 +1,14 @@
+Ordinary least square ?
+Normal equation ?
+
+
+MATRIX BASIC
+
+
+matrix transpose 
+determinant ( det(A)) of matrix
+matrix (minor and cofactor)
+symmetric and skew symmetric matrix
+adjoint of a matrix
+inverse matrix(A^-1)
+identity matrix(I)

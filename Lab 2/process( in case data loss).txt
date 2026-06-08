@@ -1,0 +1,57 @@
+import os
+import pandas as pd
+from google.colab import drive
+import tensorflow as tf
+from tensorflow import keras
+from sklearn.model_selection import train_test_split #split training and testing data
+from sklearn.preprocessing import StandardScaler #for normalization process
+drive.mount('/content/drive')
+
+!unzip '/content/drive/My Drive/auto+mpg.zip'
+os.listdir ('/content')
+# collumn names manual extraction ( i dont know how to extract from the names file)
+column_names = [
+    'mpg',           # Continuous
+    'cylinders',     # Multi-valued discrete
+    'displacement',  # Continuous
+    'horsepower',    # Continuous
+    'weight',        # Continuous
+    'acceleration',  # Continuous
+    'model year',    # Multi-valued discrete
+    'origin',        # Multi-valued discrete
+    'car name'       # String (unique for each instance)
+]
+#read the data (seperate by space)
+dataset1 = pd.read_csv('/content/auto-mpg.data', header=None, names=column_names, sep='\s+', na_values='?')
+#dataset1.head()
+
+#fill missing value in horse power(based on .names file) by mean value
+dataset1['horsepower'] = dataset1['horsepower'].fillna(dataset1['horsepower'].mean())
+
+#feature x and target y
+X = dataset1[['cylinders', 'displacement', 'horsepower', 'weight']]
+y = dataset1['mpg']
+
+#normalize the features X
+dataset_scaler = StandardScaler() # make a scaler
+dataset_scaler.fit(X) #find parameter to calculate Z-value for transformation
+X_scaler = dataset_scaler.transform(X) #use the parameter found to transform
+
+#split training and testing data 
+X_train, X_test, y_train, y_test = train_test_split(X_scaler, y, test_size=0.2, random_state=21) #testing data = 20%, training = 80% , random state include
+
+#Build the model that calculate car's mpg 1970s-1980s (Keras Sequential API)
+model = keras.Sequential([
+    keras.layers.Dense(64, activation='relu', input_shape=(X_train.shape[1],)), # shape 0 for rows, shape 1 for columns
+    keras.layers.Dense(32, activation='relu'),
+    keras.layers.Dense(16, activation='relu'),# 3 layer 64-32-16
+    keras.layers.Dense(1) ]) #output
+# Compile the model
+model.compile(optimizer='adam', loss='mean_squared_error', metrics=['mae', 'mse']) #adam = adaptive moment estimation, mae = mean absolute error, mse = mean squared error
+
+# Train the model
+model.fit(X_train, y_train, epochs=100, validation_split=0.2) # epoch = repeating time, val_split = proportion data for evaluate performance
+
+#evaluate model
+test_loss = model.evaluate(X_test, y_test) 
+print(f'Model Test Loss: {test_loss}') # 3 output : 1st is training loss, 2nd validation loss, 3rd is training loss again for confirmation.

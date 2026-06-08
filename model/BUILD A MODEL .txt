@@ -1,0 +1,24 @@
+    HOW TO BUILD A MODEL 101 
+
+
+LIBRARY( python): panda, NumPy, TensorFlow, keras(TensorFlow), sklearn
+
+
+
+
+
+
+
+1. prepare dataset
+2. try to handle the dataset ( read and handle incorrect value)
+3. testing and plotting to verify dataset is ready
+4. define features X and target Y
+Features : value that impact the target output
+Target : goal
+5. Normalize the features X 
+Normalize : turn input to the range [0:1] why ? easy to read and faster to compile
+6. Splitting data into training and testing set 
+7. Build the model
+8.Compile
+9. Train and evaluate to improve model
+10. Repeat step 9

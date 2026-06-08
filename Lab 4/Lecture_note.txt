@@ -1,0 +1,23 @@
+SVM( supportive vector machine): use to calculate the decision boundary by total distance of closest positive and negative datapoint 
+
+ 
+
+Loss function : calculate loss which is the datapoint staying in the decision boundary of SVM
+Regularization term: use to prevent model from overfitting
+
+complete loss function = loss function + regularization term
+
+small C effect : ignore distinct value ( have large margin in the same class of the datapoint)
+
+
+Non-linear SVM: use SVM kernels
+
+ SVM's kernel: Linear, Polynomial, Radial Basis Function (RBF)/Gaussian kernel, Sigmoid function
+
+Linear: draw straight line
+
+polynomial: draw a DMZ
+
+RBF: draw a line calculate by exp(−γ∥X−X'∥^2) use gamma parameter to configure the decision boundary
+
+

@@ -1,0 +1,28 @@
+CNN = convolutional neural network
+
+CNN => work on 2 dimension feature map (x1,x2) => use for image identification
+
+CNN typical process: input => convolution => multiple features map => reLU => pooling(max pooling) => repeat conv or continue to output => FC (full-connected layers or Dense) => SoftMax layer (output layer)
+
+optimization methods: SGD with momentum, NAG( Nesterov Accelerated gradient), adagrad, RMSprop, Adam(adaptive momentum Estimation), adadelta ( extension of adagrad).
+
+CNN architecture: LeNet, AlexNet, GoogleNet, VGG-16
+
+some additional technique: 
+
+batch normalization: normalize the feature map x
+
+problem encounter and solution:
+
+overfitting : too complex, can learn the sample well but not the new dataset.
+solution : reduce complexity, apply regularization technique, dataset augmentation( transition the dataset)
+
+underfitting : too simple 
+solution: more training, fix model, reduce dropout
+
+
+new_weight = previous_weight - learning_rate*gradient
+Vanishing gradient : gradient smaller => new weight become bigger =>
+Exploding gradient : gradient become bigger => new weight become smaller => 
+
+

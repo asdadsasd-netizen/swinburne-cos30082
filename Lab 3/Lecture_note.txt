@@ -1,0 +1,32 @@
+note : 0_b = bias; 0_a = intercept
+
+
+Supervised learning : Regression and Classification
+
+Regression : what are the value ?
+Classification : which value is it ?
+
+Linear classification Algorithms :
+
+Hard Threshold : a function that calculating a value which is defined as a threshold which if the value under or over it have different characteristic. ( fat or normal).
+
+h(x) = 0_b + 0_ax
+
+
+Logistic Regression: a machine learning algorithm that use to predict 2 possible outcome (yes/no) (true/false) which could be represent in binary ( 0 and 1)
+
+h(x) = g(z) where g is sigmoid function ( 1/( 1+e^-(z))
+
+=> h(x)= ( 1/( 1+e^-(0_b + 0_ax)) => not that deep
+
+Probability : 
+P(0) + P(1) = 1 find P(0) and P(1) => basic calc
+
+decision boundary : a fixed value that are defined by the target which also act as a threshold where value under or above it have different characteristic
+
+
+Summarization 
+
+for instance, we got h(x) = (P( y =1| x; 0) where x and y are input and output and 0 are used to calculate sigmoid function to find the threshold.
+
+ 

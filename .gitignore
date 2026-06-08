@@ -1,0 +1,12 @@
+﻿*.npy
+*.h5
+*.keras
+*.zip
+training_checkpoints/
+*.data-*
+*.index
+**/__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Lab 10/sen140.csv
+

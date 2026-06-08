@@ -1,0 +1,11 @@
+
+1.Read data using panda
+2.plot data 
+3.fill missing value 
+4.define feature and target
+5. doublecheck
+6. split and test
+7. build model using SVM
+8. kernel are selected based on plot
+9. testing 
+10. improve accuracy
